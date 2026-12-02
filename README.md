@@ -30,4 +30,4 @@ Then visit http://localhost:8000
 
 ## Live site
 
-Deployed with GitHub Pages: _to be added after deployment._
+Deployed with GitHub Pages: https://mktech001.github.io/nova-landing/
