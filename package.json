@@ -1,0 +1,10 @@
+{
+  "name": "mk-tech-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MK Tech devices and digital services website",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node tests/utils.test.js && node tests/site.test.js"
+  }
+}

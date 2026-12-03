@@ -1,33 +1,188 @@
-# Nova — Landing Page
+# MK Tech — devices and digital services
 
-A modern, responsive SaaS landing page built with plain HTML, CSS and JavaScript.
-No build step, no dependencies.
+The MK Tech website: a phone and laptop shop plus a digital services practice, built as a
+fast static site with plain HTML, CSS and JavaScript. No build step, no framework and no
+server are required.
 
-## Features
+**Live site:** https://mktech001.github.io/nova-landing/
 
-- Responsive layout (mobile, tablet, desktop)
-- Light / dark theme with saved preference
-- Mobile navigation, scroll-reveal animations, sticky header
-- Accessible markup (skip link, ARIA labels, reduced-motion support)
+## What is included
+
+- **Shop** with six categories: brand-new smartphones, fairly used smartphones, brand-new
+  laptops, fairly used laptops, phone accessories and laptop accessories.
+- **Every listing** carries its condition, brand and model, specifications, price in Nigerian
+  Naira (₦) and availability.
+- **Search and filters** by text, category, condition, availability and sort order.
+- **Product detail pages** with a photo gallery, specifications and a WhatsApp order link.
+- **WhatsApp ordering only** — there is no online payment, checkout or card form on the site.
+- **Admin console** for adding, editing, deleting, importing and exporting product listings,
+  with optional photo upload and one-click publishing to GitHub.
+- **Services, portfolio, about and contact pages** under one MK Tech brand.
+- Light/dark theme, mobile navigation, accessible markup and reduced-motion support.
+
+The shop starts empty. No products, prices, stock levels, warranties or photos are invented:
+the administrator adds real listings through the admin console or by editing
+`data/products.json`.
+
+## Run locally
+
+Node.js is the only requirement.
+
+```powershell
+npm.cmd start
+```
+
+Then open http://localhost:8000. A local server is required because the pages load
+`data/products.json` with `fetch`; opening the HTML file directly will not load the catalogue.
+
+Run the checks with:
+
+```powershell
+npm.cmd test
+```
+
+The tests validate the shared utilities, product-card rendering, every local asset reference,
+the data files, and serve every page and asset over HTTP.
+
+## Add or update products
+
+Open `/admin.html` on the site (there is an **Admin** link in the footer).
+
+1. Choose **New product**, fill in the required name, category and condition, then add the
+   brand, model, description, specifications and price.
+2. Add photos. Use **Upload photos to GitHub** (needs the publish settings below), or upload
+   image files to `assets/products/` yourself and list their paths, one per line.
+3. Use **Save draft**. Drafts are stored in that browser only and are **not live** yet.
+4. Open **Publish to GitHub**, supply the owner, repository, branch and a GitHub token, then
+   click **Publish products.json**.
+5. GitHub Pages redeploys automatically. The live site normally updates within about a minute.
+
+You can also **Export JSON** as a backup, **Import JSON** to restore a catalogue, or
+**Reload published catalogue** to discard local drafts and start from the live file.
+
+### GitHub token
+
+Publishing uses a fine-grained GitHub token with **Contents: Read and write** access to this
+repository only. Create it under GitHub → Settings → Developer settings → Personal access
+tokens → Fine-grained tokens. Never commit the token, paste it into chat, or use it on a
+shared computer. The admin page keeps it in `sessionStorage` for the current browser session
+and sends it only to `api.github.com`. Use **Forget token** when finished.
+
+The admin page is intentionally `noindex`, but it is a static page: anyone can open it. The
+draft lives in their own browser and publishing is impossible without a valid token. If you
+need a password-protected admin later, that requires a backend or an authentication service.
+
+### Manual publishing
+
+`data/products.json` is a JSON array. To add a product by hand, append an object like this and
+push to `main`:
+
+```json
+{
+  "id": "apple-iphone-13-fairly-used",
+  "name": "Apple iPhone 13",
+  "category": "used-smartphones",
+  "brand": "Apple",
+  "model": "iPhone 13",
+  "condition": "fairly_used",
+  "price": 0,
+  "availability": "in_stock",
+  "description": "Describe the actual device and its condition.",
+  "specs": [
+    { "label": "Storage", "value": "128GB" },
+    { "label": "Battery health", "value": "State the measured value" }
+  ],
+  "images": ["assets/products/example.jpg"],
+  "warranty": "",
+  "featured": false,
+  "createdAt": "2026-01-01T00:00:00.000Z"
+}
+```
+
+Rules:
+
+- `category` must be one of `new-smartphones`, `used-smartphones`, `new-laptops`,
+  `used-laptops`, `phone-accessories` or `laptop-accessories`.
+- `condition` must be `new` or `fairly_used`.
+- `availability` must be `in_stock` or `out_of_stock`.
+- `price` is a whole number of Naira. Use `0` to display **Price on request**.
+- Leave `warranty` empty unless MK Tech actually provides one.
+- `images` are paths relative to the site root. Upload the real files to `assets/products/`.
+- `id` must be unique and URL-safe.
+
+## Contact settings
+
+Edit `assets/js/config.js` with the real business details. This file is public: never put
+secrets in it. Configure the WhatsApp number in international format, digits only — for
+Nigeria, `234` followed by the number without the leading zero (for example
+`2348012345678`).
+
+Until a WhatsApp number is configured, order buttons fall back to the contact page rather than
+showing a broken link, and the contact page explains that details are not published yet.
+
+## Deploy
+
+The site is deployed from the `main` branch with GitHub Pages, using the repository root.
+Every push to `main` publishes automatically. No build step is needed.
+
+If the repository or site URL changes, also update:
+
+- `siteUrl` in `assets/js/config.js`
+- the live-site link in this README
+- `sitemap.xml` and `robots.txt`
 
 ## Structure
 
 ```
-index.html   Page structure
-styles.css   Design tokens, layout, responsive rules
-script.js    Theme toggle, menu, reveal animations
+index.html              Home
+shop.html               Catalogue, search and filters
+product.html            Product detail (product.html?id=…)
+services.html           Digital services
+portfolio.html          Project work
+about.html              About MK Tech
+contact.html            Contact details and message composer
+admin.html              Product admin (noindex)
+404.html                 Not-found page
+
+assets/css/styles.css   Design tokens, layout, components, responsive rules
+assets/js/config.js     Public business/contact configuration
+assets/js/utils.js      Categories, formatting, product model, shared helpers
+assets/js/main.js       Theme, navigation, reveal effects, contact wiring
+assets/js/products-ui.js Product cards and empty states
+assets/js/home.js       Home page category counts and latest listings
+assets/js/shop.js       Search, filters, sorting and URL state
+assets/js/product.js    Product detail and related products
+assets/js/portfolio.js  Portfolio from data/projects.json
+assets/js/contact.js    Contact details and WhatsApp/email composer
+assets/js/admin.js      Drafts, import/export, photo upload, GitHub publish
+
+data/products.json      Live product catalogue (starts empty)
+data/projects.json      Portfolio entries (starts empty)
+assets/products/        Product photos
+tests/                  Node test scripts
+serve.js                Local preview server
 ```
 
-## Run locally
+The original landing-page files `styles.css` and `script.js` are kept for reference only;
+the live pages use `assets/css/styles.css` and `assets/js/*.js`.
 
-Open `index.html` directly in a browser, or serve the folder:
+## Constraints by design
 
-```bash
-python -m http.server 8000
+- **No online payments.** Orders and payment arrangements happen directly with MK Tech.
+- **No invented inventory.** The shop is empty until real listings are added.
+- **No customer accounts or order database.** This is a static site; orders arrive on WhatsApp.
+- **No secrets in the repository.** The GitHub token is entered by the administrator and stored
+  only for the browser session.
+
+## Tests
+
+```powershell
+npm.cmd test
 ```
 
-Then visit http://localhost:8000
+Expected output:
 
-## Live site
-
-Deployed with GitHub Pages: https://mktech001.github.io/nova-landing/
+```
+All utils tests passed.
+All site tests passed.
+```
