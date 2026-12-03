@@ -38,6 +38,7 @@
     var badge = '<span class="badge ' + MK.conditionClass(product.condition) + '">' +
       MK.escapeHtml(MK.conditionLabel(product.condition)) + '</span>';
     var meta = [product.brand, product.model].filter(Boolean).join(' · ');
+    var storage = MK.storageList(product);
 
     return '' +
       '<article class="card product-card">' +
@@ -49,8 +50,11 @@
           '<span class="product-cat">' + MK.escapeHtml(MK.categoryLabel(product.category)) + '</span>' +
           '<a class="product-name" href="' + href + '">' + MK.escapeHtml(product.name) + '</a>' +
           (meta ? '<span class="product-meta">' + MK.escapeHtml(meta) + '</span>' : '') +
+          (storage.length
+            ? '<span class="product-storage">' + MK.escapeHtml(storage.join(' · ')) + '</span>'
+            : '') +
           '<div class="product-foot">' +
-            '<span class="price">' + MK.escapeHtml(MK.formatNaira(product.price)) + '</span>' +
+            '<span class="price">' + MK.escapeHtml(MK.priceLabel(product)) + '</span>' +
             '<span class="availability ' + MK.availabilityClass(product.availability) + '">' +
               MK.escapeHtml(MK.availabilityLabel(product.availability)) +
             '</span>' +

@@ -11,6 +11,7 @@
   var resultsCount = document.getElementById('resultsCount');
   var searchInput = document.getElementById('searchInput');
   var conditionSelect = document.getElementById('conditionSelect');
+  var storageSelect = document.getElementById('storageSelect');
   var availabilitySelect = document.getElementById('availabilitySelect');
   var sortSelect = document.getElementById('sortSelect');
   var chips = document.getElementById('categoryChips');
@@ -20,6 +21,7 @@
     q: MK.getParam('q') || '',
     category: MK.getParam('category') || '',
     condition: MK.getParam('condition') || '',
+    storage: MK.getParam('storage') || '',
     availability: MK.getParam('availability') || '',
     sort: MK.getParam('sort') || 'newest'
   };
@@ -46,6 +48,7 @@
   function matches(product) {
     if (state.category && product.category !== state.category) return false;
     if (state.condition && product.condition !== state.condition) return false;
+    if (state.storage && !MK.productHasStorage(product, state.storage)) return false;
     if (state.availability && product.availability !== state.availability) return false;
 
     if (!state.q) return true;
@@ -55,6 +58,7 @@
       product.model,
       product.description,
       MK.categoryLabel(product.category),
+      (product.variants || []).map(function (variant) { return variant.storage; }).join(' '),
       (product.specs || []).map(function (spec) {
         return spec.label + ' ' + spec.value;
       }).join(' ')
@@ -66,6 +70,7 @@
   function syncControls() {
     if (searchInput) searchInput.value = state.q;
     if (conditionSelect) conditionSelect.value = state.condition;
+    if (storageSelect) storageSelect.value = state.storage;
     if (availabilitySelect) availabilitySelect.value = state.availability;
     if (sortSelect) sortSelect.value = state.sort;
 
@@ -84,6 +89,7 @@
     if (state.q) params.set('q', state.q);
     if (state.category) params.set('category', state.category);
     if (state.condition) params.set('condition', state.condition);
+    if (state.storage) params.set('storage', state.storage);
     if (state.availability) params.set('availability', state.availability);
     if (state.sort && state.sort !== 'newest') params.set('sort', state.sort);
 
@@ -127,7 +133,7 @@
           var clear = document.getElementById('clearFilters');
           if (clear) {
             clear.addEventListener('click', function () {
-              state = { q: '', category: '', condition: '', availability: '', sort: 'newest' };
+              state = { q: '', category: '', condition: '', storage: '', availability: '', sort: 'newest' };
               render();
             });
           }
@@ -162,6 +168,13 @@
   if (conditionSelect) {
     conditionSelect.addEventListener('change', function () {
       state.condition = conditionSelect.value;
+      render();
+    });
+  }
+
+  if (storageSelect) {
+    storageSelect.addEventListener('change', function () {
+      state.storage = storageSelect.value;
       render();
     });
   }

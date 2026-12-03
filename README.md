@@ -12,17 +12,22 @@ server are required.
   laptops, fairly used laptops, phone accessories and laptop accessories.
 - **Every listing** carries its condition, brand and model, specifications, price in Nigerian
   Naira (₦) and availability.
-- **Search and filters** by text, category, condition, availability and sort order.
-- **Product detail pages** with a photo gallery, specifications and a WhatsApp order link.
+- **Storage variants** for 64GB, 128GB and 256GB where the model supports them, each with its
+  own price and availability.
+- **Search and filters** by text, category, condition, storage, availability and sort order.
+- **Product detail pages** with a photo gallery, specifications, a storage selector and a
+  WhatsApp order link that includes the chosen size.
 - **WhatsApp ordering only** — there is no online payment, checkout or card form on the site.
 - **Admin console** for adding, editing, deleting, importing and exporting product listings,
   with optional photo upload and one-click publishing to GitHub.
 - **Services, portfolio, about and contact pages** under one MK Tech brand.
 - Light/dark theme, mobile navigation, accessible markup and reduced-motion support.
 
-The shop starts empty. No products, prices, stock levels, warranties or photos are invented:
-the administrator adds real listings through the admin console or by editing
-`data/products.json`.
+The catalogue currently contains seven real, photographed listings: iPhone 14, iPhone 13,
+iPhone 13 Pro, iPhone 11, iPhone XR, iPhone 11 Pro and Samsung Galaxy A52 5G. Prices are
+research-based market references and must be confirmed by MK Tech before they are treated as
+final selling prices. No stock, condition grades, battery health figures or warranties are
+invented: each listing tells the buyer to confirm the exact unit on WhatsApp.
 
 ## Run locally
 
@@ -49,7 +54,9 @@ the data files, and serve every page and asset over HTTP.
 Open `/admin.html` on the site (there is an **Admin** link in the footer).
 
 1. Choose **New product**, fill in the required name, category and condition, then add the
-   brand, model, description, specifications and price.
+   brand, model, description, specifications, price and storage sizes. Use the storage/price
+   field with one size per line, for example `64GB: 240000`. Only add sizes the model actually
+   shipped with. The card price becomes the lowest storage price.
 2. Add photos. Use **Upload photos to GitHub** (needs the publish settings below), or upload
    image files to `assets/products/` yourself and list their paths, one per line.
 3. Use **Save draft**. Drafts are stored in that browser only and are **not live** yet.
@@ -85,11 +92,15 @@ push to `main`:
   "brand": "Apple",
   "model": "iPhone 13",
   "condition": "fairly_used",
-  "price": 0,
+  "price": 430000,
+  "variants": [
+    { "storage": "128GB", "price": 430000, "availability": "in_stock" },
+    { "storage": "256GB", "price": 480000, "availability": "in_stock" }
+  ],
   "availability": "in_stock",
   "description": "Describe the actual device and its condition.",
   "specs": [
-    { "label": "Storage", "value": "128GB" },
+    { "label": "Display", "value": "6.1-inch Super Retina XDR" },
     { "label": "Battery health", "value": "State the measured value" }
   ],
   "images": ["assets/products/example.jpg"],
@@ -105,10 +116,36 @@ Rules:
   `used-laptops`, `phone-accessories` or `laptop-accessories`.
 - `condition` must be `new` or `fairly_used`.
 - `availability` must be `in_stock` or `out_of_stock`.
-- `price` is a whole number of Naira. Use `0` to display **Price on request**.
+- `price` is a whole number of Naira and should equal the lowest storage price. Use `0` to
+  display **Price on request**.
+- `variants` is optional but recommended for phones: each entry has `storage` (`64GB`, `128GB`,
+  `256GB`, …), `price` in Naira and an optional `availability`. Do not list a size the model did
+  not ship with, and do not repeat a size. When variants are present they replace a separate
+  storage spec line and drive the card price, the detail-page selector and the storage filter.
 - Leave `warranty` empty unless MK Tech actually provides one.
 - `images` are paths relative to the site root. Upload the real files to `assets/products/`.
 - `id` must be unique and URL-safe.
+
+## Current catalogue and price review
+
+The seven listings and their storage prices are market references researched in November and
+December 2026 from Nigerian sources including filterfree.ng, cost.ng, Ziggatech, Sellatease and
+Jiji, plus current price guides. They are a starting point, not a promise:
+
+| Model | Storage and price (₦) |
+| --- | --- |
+| iPhone 14 | 128GB — 520,000; 256GB — 600,000 |
+| iPhone 13 | 128GB — 430,000; 256GB — 480,000 |
+| iPhone 13 Pro | 128GB — 520,000; 256GB — 600,000 |
+| iPhone 11 | 64GB — 240,000; 128GB — 270,000; 256GB — 330,000 |
+| iPhone XR | 64GB — 190,000; 128GB — 220,000; 256GB — 280,000 |
+| iPhone 11 Pro | 64GB — 330,000; 256GB — 400,000 |
+| Samsung Galaxy A52 5G | 128GB — 160,000; 256GB — 205,000 |
+
+Only sizes each model actually shipped with are listed; for example, iPhone 13, iPhone 13 Pro,
+iPhone 14 and the Galaxy A52 5G have no 64GB option. **MK Tech must confirm or replace every
+price and battery-health claim before selling.** Update the listing in the admin console rather
+than treating this table as final.
 
 ## Contact settings
 
@@ -156,7 +193,7 @@ assets/js/portfolio.js  Portfolio from data/projects.json
 assets/js/contact.js    Contact details and WhatsApp/email composer
 assets/js/admin.js      Drafts, import/export, photo upload, GitHub publish
 
-data/products.json      Live product catalogue (starts empty)
+data/products.json      Live product catalogue (seven photographed listings)
 data/projects.json      Portfolio entries (starts empty)
 assets/products/        Product photos
 tests/                  Node test scripts
@@ -169,7 +206,8 @@ the live pages use `assets/css/styles.css` and `assets/js/*.js`.
 ## Constraints by design
 
 - **No online payments.** Orders and payment arrangements happen directly with MK Tech.
-- **No invented inventory.** The shop is empty until real listings are added.
+- **No invented inventory.** Listings use real MK Tech photos; prices are research-based and
+  confirmed with the buyer before payment.
 - **No customer accounts or order database.** This is a static site; orders arrive on WhatsApp.
 - **No secrets in the repository.** The GitHub token is entered by the administrator and stored
   only for the browser session.

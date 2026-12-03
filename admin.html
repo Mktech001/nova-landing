@@ -119,9 +119,15 @@
                 </div>
 
                 <div class="field">
-                  <label for="pfPrice">Price (₦) *</label>
+                  <label for="pfPrice">Starting price (₦) *</label>
                   <input id="pfPrice" type="number" min="0" step="1" inputmode="numeric" />
-                  <span class="hint">Use 0 to display “Price on request”.</span>
+                  <span class="hint">Use 0 to display “Price on request”. If storage prices are entered below, the lowest one becomes the “From” price.</span>
+                </div>
+
+                <div class="field full">
+                  <label for="pfVariants">Storage and price per size</label>
+                  <textarea id="pfVariants" rows="3" placeholder="64GB: 240000&#10;128GB: 270000&#10;256GB: 330000"></textarea>
+                  <span class="hint">One per line, formatted as “64GB: 240000”. Leave blank for a single-price listing. Only add sizes the model actually comes in.</span>
                 </div>
 
                 <div class="field">

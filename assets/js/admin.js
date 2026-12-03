@@ -42,6 +42,7 @@
     brand: document.getElementById('pfBrand'),
     model: document.getElementById('pfModel'),
     price: document.getElementById('pfPrice'),
+    variants: document.getElementById('pfVariants'),
     availability: document.getElementById('pfAvailability'),
     description: document.getElementById('pfDescription'),
     specs: document.getElementById('pfSpecs'),
@@ -118,6 +119,7 @@
     fields.brand.value = '';
     fields.model.value = '';
     fields.price.value = '';
+    fields.variants.value = '';
     fields.availability.value = 'in_stock';
     fields.description.value = '';
     fields.specs.value = '';
@@ -139,6 +141,7 @@
     fields.brand.value = product.brand || '';
     fields.model.value = product.model || '';
     fields.price.value = String(product.price || 0);
+    fields.variants.value = MK.variantsToText(product.variants);
     fields.availability.value = product.availability === 'out_of_stock' ? 'out_of_stock' : 'in_stock';
     fields.description.value = product.description || '';
     fields.specs.value = MK.specsToText(product.specs);
@@ -183,6 +186,10 @@
     var name = fields.name.value.trim();
     var priceText = fields.price.value.trim();
     var price = Number(priceText);
+    var variants = MK.parseVariantsText(fields.variants.value);
+    var variantPrices = variants
+      .map(function (variant) { return variant.price; })
+      .filter(function (value) { return value > 0; });
 
     var invalid = [];
 
@@ -204,9 +211,15 @@
       invalid.push({ el: fields.condition, message: 'Choose the condition.' });
     }
 
-    if (!priceText || !isFinite(price) || price < 0) {
+    if (variants.length && variants.some(function (variant) { return !variant.price; })) {
+      invalid.push({ el: fields.variants, message: 'Enter a Naira price for every storage size, or remove the size.' });
+    }
+
+    if (!variantPrices.length && (!priceText || !isFinite(price) || price < 0)) {
       invalid.push({ el: fields.price, message: 'Enter a price in Naira, or 0 for “Price on request”.' });
     }
+
+    if (variantPrices.length) price = Math.min.apply(null, variantPrices);
 
     var images = fields.images.value
       .split(/\r?\n/)
@@ -232,6 +245,7 @@
       brand: fields.brand.value.trim(),
       model: fields.model.value.trim(),
       price: Math.round(price),
+      variants: variants,
       availability: fields.availability.value,
       description: fields.description.value.trim(),
       specs: MK.parseSpecsText(fields.specs.value),
@@ -331,7 +345,7 @@
       var meta = document.createElement('span');
       meta.textContent = [
         MK.categoryLabel(product.category),
-        MK.formatNaira(product.price),
+        MK.priceLabel(product),
         MK.availabilityLabel(product.availability)
       ].join(' · ');
 

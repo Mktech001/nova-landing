@@ -126,19 +126,117 @@
     return url;
   };
 
-  MK.productWaMessage = function (product) {
+  MK.productWaMessage = function (product, variant) {
     var parts = ['Hello MK Tech, I am interested in this item:'];
     parts.push(product.name + (product.brand ? ' (' + product.brand + ')' : ''));
     parts.push('Condition: ' + MK.conditionLabel(product.condition));
-    if (product.price > 0) parts.push('Listed price: ' + MK.formatNaira(product.price));
+    if (variant && variant.storage) {
+      parts.push('Storage: ' + variant.storage);
+      if (variant.price > 0) parts.push('Listed price: ' + MK.formatNaira(variant.price));
+    } else if (product.price > 0) {
+      parts.push('Listed price: ' + MK.formatNaira(product.price));
+    }
     parts.push('Is it still available?');
     return parts.join('\n');
+  };
+
+  /* ---------- Storage variants ---------- */
+  MK.STORAGE_OPTIONS = ['64GB', '128GB', '256GB'];
+
+  MK.normalizeStorage = function (value) {
+    var text = String(value == null ? '' : value).trim().toUpperCase().replace(/\s+/g, '');
+    if (!text) return '';
+    var match = text.match(/^(\d+)(GB|TB)$/);
+    return match ? match[1] + match[2] : text.slice(0, 12);
+  };
+
+  function normalizeAvailability(value) {
+    if (value === 'in_stock') return 'in_stock';
+    if (value === 'out_of_stock') return 'out_of_stock';
+    return '';
+  }
+
+  MK.normalizeVariants = function (raw) {
+    var list = Array.isArray(raw) ? raw : [];
+    var seen = {};
+
+    return list.map(function (variant) {
+      var source = variant || {};
+      var storage = MK.normalizeStorage(
+        source.storage || source.capacity || source.label || source.name
+      );
+      var price = Number(source.price);
+      return {
+        storage: storage,
+        price: isFinite(price) && price > 0 ? Math.round(price) : 0,
+        availability: normalizeAvailability(source.availability)
+      };
+    }).filter(function (variant) {
+      if (!variant.storage || seen[variant.storage]) return false;
+      seen[variant.storage] = true;
+      return true;
+    });
+  };
+
+  MK.variantPriceRange = function (product) {
+    var variants = (product && product.variants) || [];
+    var prices = variants
+      .map(function (variant) { return Number(variant.price) || 0; })
+      .filter(function (price) { return price > 0; });
+
+    if (!prices.length) {
+      var base = Number(product && product.price) || 0;
+      return { min: base, max: base, count: base > 0 ? 1 : 0 };
+    }
+
+    return {
+      min: Math.min.apply(null, prices),
+      max: Math.max.apply(null, prices),
+      count: prices.length
+    };
+  };
+
+  MK.priceLabel = function (product) {
+    var range = MK.variantPriceRange(product);
+    if (!range.min) return 'Price on request';
+    if (range.count > 1 && range.min !== range.max) return 'From ' + MK.formatNaira(range.min);
+    return MK.formatNaira(range.min);
+  };
+
+  MK.productHasStorage = function (product, storage) {
+    if (!storage) return true;
+    var wanted = MK.normalizeStorage(storage);
+    if (!wanted) return true;
+
+    if (product && product.variants && product.variants.length) {
+      return product.variants.some(function (variant) {
+        return variant.storage === wanted;
+      });
+    }
+
+    var spec = ((product && product.specs) || []).find(function (item) {
+      return /storage|capacity/i.test(item.label || '');
+    });
+    return spec ? MK.normalizeStorage(spec.value) === wanted : false;
+  };
+
+  MK.storageList = function (product) {
+    return ((product && product.variants) || [])
+      .map(function (variant) { return variant.storage; })
+      .filter(Boolean);
   };
 
   /* ---------- Data helpers ---------- */
   MK.normalizeProduct = function (raw) {
     var product = raw || {};
     var specs = Array.isArray(product.specs) ? product.specs : [];
+    var variants = MK.normalizeVariants(product.variants);
+    var basePrice = Number(product.price) > 0 ? Math.round(Number(product.price)) : 0;
+    var variantPrices = variants
+      .map(function (variant) { return variant.price; })
+      .filter(function (price) { return price > 0; });
+
+    if (variantPrices.length) basePrice = Math.min.apply(null, variantPrices);
 
     return {
       id: String(product.id || ''),
@@ -147,16 +245,15 @@
       brand: String(product.brand || '').trim(),
       model: String(product.model || '').trim(),
       condition: product.condition === 'new' ? 'new' : (product.condition === 'fairly_used' ? 'fairly_used' : ''),
-      price: Number(product.price) > 0 ? Math.round(Number(product.price)) : 0,
-      availability: product.availability === 'in_stock'
-        ? 'in_stock'
-        : (product.availability === 'out_of_stock' ? 'out_of_stock' : ''),
+      price: basePrice,
+      availability: normalizeAvailability(product.availability),
       description: String(product.description || '').trim(),
       specs: specs
         .filter(function (spec) { return spec && (spec.label || spec.value); })
         .map(function (spec) {
           return { label: String(spec.label || '').trim(), value: String(spec.value || '').trim() };
         }),
+      variants: variants,
       images: (Array.isArray(product.images) ? product.images : [])
         .filter(Boolean)
         .map(String),
@@ -222,6 +319,32 @@
   MK.specsToText = function (specs) {
     return (specs || [])
       .map(function (spec) { return spec.label ? spec.label + ': ' + spec.value : spec.value; })
+      .join('\n');
+  };
+
+  MK.parseVariantsText = function (text) {
+    return String(text || '')
+      .split(/\r?\n/)
+      .map(function (line) { return line.trim(); })
+      .filter(Boolean)
+      .map(function (line) {
+        var match = line.match(/^(.+?)\s*(?::|[-–—])\s*₦?\s*([\d,.]*)$/);
+        var storage = match ? match[1] : line;
+        var priceText = match ? match[2] : '';
+        var price = Number(String(priceText).replace(/[^\d.]/g, ''));
+        return {
+          storage: MK.normalizeStorage(storage),
+          price: isFinite(price) && price > 0 ? Math.round(price) : 0
+        };
+      })
+      .filter(function (variant) { return variant.storage; });
+  };
+
+  MK.variantsToText = function (variants) {
+    return (variants || [])
+      .map(function (variant) {
+        return variant.storage + (variant.price > 0 ? ': ' + variant.price : '');
+      })
       .join('\n');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

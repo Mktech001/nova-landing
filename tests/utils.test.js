@@ -61,6 +61,49 @@ assert.strictEqual(
   'unknown availability must not be treated as in stock'
 );
 
+// Storage variants
+assert.strictEqual(MK.normalizeStorage(' 128 gb '), '128GB');
+assert.strictEqual(MK.normalizeStorage('1tb'), '1TB');
+assert.strictEqual(MK.normalizeStorage(''), '');
+
+const variants = MK.normalizeVariants([
+  { storage: '64 gb', price: '200000', availability: 'in_stock' },
+  { storage: '128GB', price: '250000', availability: 'out_of_stock' },
+  { storage: '64GB', price: '999999' },
+  { storage: '', price: '1000' }
+]);
+assert.deepStrictEqual(variants, [
+  { storage: '64GB', price: 200000, availability: 'in_stock' },
+  { storage: '128GB', price: 250000, availability: 'out_of_stock' }
+], 'variants should normalise storage, drop duplicates and keep valid availability');
+
+const variantProduct = MK.normalizeProduct({
+  id: 'variant',
+  name: 'Variant phone',
+  variants: [
+    { storage: '64GB', price: 200000 },
+    { storage: '128GB', price: 250000 }
+  ]
+});
+assert.strictEqual(variantProduct.price, 200000, 'base price should become the lowest variant price');
+assert.deepStrictEqual(MK.storageList(variantProduct), ['64GB', '128GB']);
+assert.strictEqual(MK.priceLabel(variantProduct), 'From ₦200,000');
+assert.strictEqual(MK.priceLabel(MK.normalizeProduct({ price: 180000 })), '₦180,000');
+assert.strictEqual(MK.priceLabel(MK.normalizeProduct({})), 'Price on request');
+assert.ok(MK.productHasStorage(variantProduct, '64gb'), 'storage filter should match case-insensitively');
+assert.ok(!MK.productHasStorage(variantProduct, '256GB'), 'storage filter should reject missing sizes');
+assert.ok(MK.productHasStorage(MK.normalizeProduct({ specs: [{ label: 'Storage', value: '128GB' }] }), '128GB'));
+
+// Variant text parsing (admin)
+assert.deepStrictEqual(MK.parseVariantsText('64GB: 200000\n128 GB — ₦250,000'), [
+  { storage: '64GB', price: 200000 },
+  { storage: '128GB', price: 250000 }
+]);
+assert.strictEqual(
+  MK.variantsToText([{ storage: '64GB', price: 200000 }, { storage: '128GB', price: 0 }]),
+  '64GB: 200000\n128GB'
+);
+
 // Sorting
 const sorted = MK.sortProducts(
   [

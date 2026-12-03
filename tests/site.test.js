@@ -75,7 +75,37 @@ for (const name of jsFiles) {
 
 const products = JSON.parse(fs.readFileSync(path.join(root, 'data', 'products.json'), 'utf8'));
 assert.ok(Array.isArray(products), 'products.json must be a JSON array');
-assert.strictEqual(products.length, 0, 'shop must start empty until real listings are added');
+assert.ok(products.length > 0, 'products.json should contain the real catalogue');
+
+const seenIds = new Set();
+for (const product of products) {
+  assert.ok(product.id && !seenIds.has(product.id), `product id must be unique: ${product.id}`);
+  seenIds.add(product.id);
+  assert.ok(product.name, `${product.id} needs a name`);
+  assert.ok(product.description, `${product.id} needs a description`);
+  assert.ok(Number(product.price) > 0, `${product.id} needs a price`);
+  assert.ok(Array.isArray(product.images) && product.images.length, `${product.id} needs at least one photo`);
+
+  for (const image of product.images) {
+    assert.ok(fs.existsSync(path.join(root, image)), `${product.id} references a missing photo: ${image}`);
+  }
+
+  assert.ok(Array.isArray(product.variants) && product.variants.length, `${product.id} needs storage variants`);
+  const storageSeen = new Set();
+  const variantPrices = [];
+  for (const variant of product.variants) {
+    assert.match(variant.storage, /^\d+(GB|TB)$/, `${product.id} has an invalid storage size`);
+    assert.ok(!storageSeen.has(variant.storage), `${product.id} repeats storage ${variant.storage}`);
+    storageSeen.add(variant.storage);
+    assert.ok(Number(variant.price) > 0, `${product.id} variant ${variant.storage} needs a price`);
+    variantPrices.push(Number(variant.price));
+  }
+  assert.strictEqual(
+    Number(product.price),
+    Math.min(...variantPrices),
+    `${product.id} base price should match its lowest storage price`
+  );
+}
 
 const projects = JSON.parse(fs.readFileSync(path.join(root, 'data', 'projects.json'), 'utf8'));
 assert.ok(Array.isArray(projects), 'projects.json must be a JSON array');
@@ -113,6 +143,20 @@ assert.ok(card.includes('&lt;script&gt;'), 'escaped product name should be prese
 const empty = MK.emptyStateMarkup({ title: 'Empty', text: 'Nothing here', actionHref: 'shop.html' });
 assert.ok(empty.includes('empty-state'));
 assert.ok(empty.includes('href="shop.html"'));
+
+const variantCard = MK.renderProductCard(MK.normalizeProduct({
+  id: 'variant-phone',
+  name: 'Variant phone',
+  category: 'used-smartphones',
+  condition: 'fairly_used',
+  availability: 'in_stock',
+  variants: [
+    { storage: '64GB', price: 200000, availability: 'in_stock' },
+    { storage: '128GB', price: 250000, availability: 'in_stock' }
+  ]
+}));
+assert.ok(variantCard.includes('From ₦200,000'), 'cards should show the lowest variant price');
+assert.ok(variantCard.includes('64GB · 128GB'), 'cards should list the storage sizes');
 
 /* ---------- HTTP smoke test ---------- */
 const mime = {

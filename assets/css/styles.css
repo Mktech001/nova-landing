@@ -924,6 +924,16 @@ main[id] {
   color: var(--muted);
 }
 
+.product-storage {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
 .product-foot {
   display: flex;
   align-items: center;
@@ -1220,6 +1230,54 @@ main[id] {
 
 .product-price-row .price {
   font-size: 1.9rem;
+}
+
+.variant-picker {
+  margin: 0.25rem 0 1rem;
+}
+
+.variant-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.variant-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.variant-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.variant-chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.variant-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: -0.55rem 0 1rem;
 }
 
 .product-desc {
