@@ -195,6 +195,7 @@ assets/js/admin.js      Drafts, import/export, photo upload, GitHub publish
 
 data/products.json      Live product catalogue (seven photographed listings)
 data/projects.json      Portfolio entries (starts empty)
+assets/brand/           MK Tech logo files (full logo, header mark, touch icon)
 assets/products/        Product photos
 tests/                  Node test scripts
 serve.js                Local preview server
