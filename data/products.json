@@ -6,10 +6,10 @@
     "brand": "Apple",
     "model": "iPhone 14",
     "condition": "fairly_used",
-    "price": 520000,
+    "price": 509600,
     "variants": [
-      { "storage": "128GB", "price": 520000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 600000, "availability": "in_stock" }
+      { "storage": "128GB", "price": 509600, "availability": "in_stock" },
+      { "storage": "256GB", "price": 588000, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used iPhone 14 in Purple. Available in 128GB and 256GB. Battery health, colour and cosmetic condition are confirmed per unit on WhatsApp before payment.",
@@ -32,10 +32,10 @@
     "brand": "Apple",
     "model": "iPhone 13",
     "condition": "fairly_used",
-    "price": 430000,
+    "price": 421400,
     "variants": [
-      { "storage": "128GB", "price": 430000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 480000, "availability": "in_stock" }
+      { "storage": "128GB", "price": 421400, "availability": "in_stock" },
+      { "storage": "256GB", "price": 470400, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used iPhone 13 in Blue and Pink. Available in 128GB and 256GB. Colour, battery health and cosmetic grade vary by unit and are confirmed before payment.",
@@ -58,10 +58,10 @@
     "brand": "Apple",
     "model": "iPhone 13 Pro",
     "condition": "fairly_used",
-    "price": 520000,
+    "price": 509600,
     "variants": [
-      { "storage": "128GB", "price": 520000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 600000, "availability": "in_stock" }
+      { "storage": "128GB", "price": 509600, "availability": "in_stock" },
+      { "storage": "256GB", "price": 588000, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used iPhone 13 Pro with the 120Hz ProMotion display and triple camera. Photos show 256GB Sierra Blue and Silver units; 128GB is also available. Confirm the exact colour and battery health on WhatsApp.",
@@ -84,11 +84,11 @@
     "brand": "Apple",
     "model": "iPhone 11",
     "condition": "fairly_used",
-    "price": 240000,
+    "price": 235200,
     "variants": [
-      { "storage": "64GB", "price": 240000, "availability": "in_stock" },
-      { "storage": "128GB", "price": 270000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 330000, "availability": "in_stock" }
+      { "storage": "64GB", "price": 235200, "availability": "in_stock" },
+      { "storage": "128GB", "price": 264600, "availability": "in_stock" },
+      { "storage": "256GB", "price": 323400, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used iPhone 11 available in 64GB, 128GB and 256GB. Stock includes several colours. Battery health and cosmetic condition vary by unit, so confirm the exact phone on WhatsApp before paying.",
@@ -111,11 +111,11 @@
     "brand": "Apple",
     "model": "iPhone XR",
     "condition": "fairly_used",
-    "price": 190000,
+    "price": 186200,
     "variants": [
-      { "storage": "64GB", "price": 190000, "availability": "in_stock" },
-      { "storage": "128GB", "price": 220000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 280000, "availability": "in_stock" }
+      { "storage": "64GB", "price": 186200, "availability": "in_stock" },
+      { "storage": "128GB", "price": 215600, "availability": "in_stock" },
+      { "storage": "256GB", "price": 274400, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used iPhone XR available in 64GB, 128GB and 256GB. Photos show the current colour mix, including blue, coral and black. Battery health and cosmetic grade are confirmed per unit.",
@@ -138,10 +138,10 @@
     "brand": "Apple",
     "model": "iPhone 11 Pro",
     "condition": "fairly_used",
-    "price": 330000,
+    "price": 323400,
     "variants": [
-      { "storage": "64GB", "price": 330000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 400000, "availability": "in_stock" }
+      { "storage": "64GB", "price": 323400, "availability": "in_stock" },
+      { "storage": "256GB", "price": 392000, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used iPhone 11 Pro in Space Grey, with a 256GB unit shown. Available in 64GB and 256GB; Apple did not make a 128GB iPhone 11 Pro. Confirm the exact unit and battery health on WhatsApp.",
@@ -164,10 +164,10 @@
     "brand": "Samsung",
     "model": "Galaxy A52 5G (SM-A526B/DS)",
     "condition": "fairly_used",
-    "price": 160000,
+    "price": 156800,
     "variants": [
-      { "storage": "128GB", "price": 160000, "availability": "in_stock" },
-      { "storage": "256GB", "price": 205000, "availability": "in_stock" }
+      { "storage": "128GB", "price": 156800, "availability": "in_stock" },
+      { "storage": "256GB", "price": 200900, "availability": "in_stock" }
     ],
     "availability": "in_stock",
     "description": "Fairly used Samsung Galaxy A52 5G in black. Available in 128GB and 256GB, with microSD expansion. Dual SIM and 5G. Confirm the exact unit, battery health and included accessories on WhatsApp.",

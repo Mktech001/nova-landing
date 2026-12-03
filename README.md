@@ -24,10 +24,9 @@ server are required.
 - Light/dark theme, mobile navigation, accessible markup and reduced-motion support.
 
 The catalogue currently contains seven real, photographed listings: iPhone 14, iPhone 13,
-iPhone 13 Pro, iPhone 11, iPhone XR, iPhone 11 Pro and Samsung Galaxy A52 5G. Prices are
-research-based market references and must be confirmed by MK Tech before they are treated as
-final selling prices. No stock, condition grades, battery health figures or warranties are
-invented: each listing tells the buyer to confirm the exact unit on WhatsApp.
+iPhone 13 Pro, iPhone 11, iPhone XR, iPhone 11 Pro and Samsung Galaxy A52 5G. Prices are based
+on Nigerian market research and have been reduced by 2%; stock, condition and the exact unit
+are confirmed with the buyer on WhatsApp. No battery-health figures or warranties are invented.
 
 ## Run locally
 
@@ -130,22 +129,23 @@ Rules:
 
 The seven listings and their storage prices are market references researched in November and
 December 2026 from Nigerian sources including filterfree.ng, cost.ng, Ziggatech, Sellatease and
-Jiji, plus current price guides. They are a starting point, not a promise:
+Jiji, plus current price guides. MK Tech reduced each researched price by 2%; these are the
+current listed prices:
 
 | Model | Storage and price (₦) |
 | --- | --- |
-| iPhone 14 | 128GB — 520,000; 256GB — 600,000 |
-| iPhone 13 | 128GB — 430,000; 256GB — 480,000 |
-| iPhone 13 Pro | 128GB — 520,000; 256GB — 600,000 |
-| iPhone 11 | 64GB — 240,000; 128GB — 270,000; 256GB — 330,000 |
-| iPhone XR | 64GB — 190,000; 128GB — 220,000; 256GB — 280,000 |
-| iPhone 11 Pro | 64GB — 330,000; 256GB — 400,000 |
-| Samsung Galaxy A52 5G | 128GB — 160,000; 256GB — 205,000 |
+| iPhone 14 | 128GB — 509,600; 256GB — 588,000 |
+| iPhone 13 | 128GB — 421,400; 256GB — 470,400 |
+| iPhone 13 Pro | 128GB — 509,600; 256GB — 588,000 |
+| iPhone 11 | 64GB — 235,200; 128GB — 264,600; 256GB — 323,400 |
+| iPhone XR | 64GB — 186,200; 128GB — 215,600; 256GB — 274,400 |
+| iPhone 11 Pro | 64GB — 323,400; 256GB — 392,000 |
+| Samsung Galaxy A52 5G | 128GB — 156,800; 256GB — 200,900 |
 
 Only sizes each model actually shipped with are listed; for example, iPhone 13, iPhone 13 Pro,
-iPhone 14 and the Galaxy A52 5G have no 64GB option. **MK Tech must confirm or replace every
-price and battery-health claim before selling.** Update the listing in the admin console rather
-than treating this table as final.
+iPhone 14 and the Galaxy A52 5G have no 64GB option. MK Tech offers nationwide delivery and is
+open 24 hours every day. Confirm stock, condition, battery health and the final price on
+WhatsApp before payment.
 
 ## Contact settings
 

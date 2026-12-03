@@ -9,13 +9,13 @@ window.MK_CONFIG = {
 
   // WhatsApp number in international format, digits only.
   // Example: '2348012345678' (Nigeria: 234 + number without the leading 0).
-  whatsappNumber: '',
+  whatsappNumber: '2347071827804',
 
   // Public contact details. Leave empty to hide them from the site.
-  email: '',
-  phoneDisplay: '',
-  address: '',
-  hours: '',
+  email: 'musabmuhammadkabir@gmail.com',
+  phoneDisplay: '0707 182 7804',
+  address: 'Nationwide delivery across Nigeria',
+  hours: 'Open 24 hours, every day',
 
   // Optional social profiles (full URLs).
   instagram: '',

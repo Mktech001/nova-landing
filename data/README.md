@@ -28,9 +28,11 @@ the separate “Storage” spec row is hidden on the product page and replaced b
 ## Prices
 
 Prices were researched in November and December 2026 from Nigerian market sources such as
-filterfree.ng, cost.ng, Ziggatech, Sellatease and Jiji. They are references, not final selling
-prices: confirm stock, condition, battery health and price with MK Tech before payment. The
-site must not invent inventory or promises the business cannot keep.
+filterfree.ng, cost.ng, Ziggatech, Sellatease and Jiji, then reduced by 2% by MK Tech. Confirm
+stock, condition, battery health and the final price on WhatsApp before payment. The site must
+not invent inventory or promises the business cannot keep.
+
+MK Tech offers nationwide delivery and is open 24 hours every day.
 
 The admin console saves drafts in the browser's `localStorage`. Drafts are not live until they
 are exported or published to GitHub.
