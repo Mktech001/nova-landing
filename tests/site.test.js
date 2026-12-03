@@ -134,7 +134,7 @@ const card = MK.renderProductCard(MK.normalizeProduct({
 }));
 
 assert.ok(card.includes('product.html?id=test-phone'), 'card should link to the product page');
-assert.ok(card.includes('badge-used'), 'card should show the fairly-used badge');
+assert.ok(card.includes('badge-used'), 'card should show the UK-used badge');
 assert.ok(card.includes('₦250,000'), 'card should show the Naira price');
 assert.ok(card.includes('Out of stock'), 'card should show availability');
 assert.ok(!card.includes('<script>'), 'product names must be escaped');

@@ -12,13 +12,13 @@
       { "storage": "256GB", "price": 588000, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used iPhone 14 in Purple. Available in 128GB and 256GB. Battery health, colour and cosmetic condition are confirmed per unit on WhatsApp before payment.",
+    "description": "UK used iPhone 14 in Purple. Available in 128GB and 256GB. Battery health, colour and cosmetic condition are confirmed per unit on WhatsApp before payment.",
     "specs": [
       { "label": "Display", "value": "6.1-inch Super Retina XDR" },
       { "label": "Chip", "value": "Apple A15 Bionic (5-core GPU)" },
       { "label": "Camera", "value": "Dual 12MP rear, 12MP front" },
       { "label": "Battery", "value": "3279mAh" },
-      { "label": "Condition detail", "value": "Fairly used; exact unit and battery health confirmed on WhatsApp" }
+      { "label": "Condition detail", "value": "UK used; exact unit and battery health confirmed on WhatsApp" }
     ],
     "images": ["assets/products/iphone-14-purple.jpg"],
     "warranty": "",
@@ -38,13 +38,13 @@
       { "storage": "256GB", "price": 470400, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used iPhone 13 in Blue and Pink. Available in 128GB and 256GB. Colour, battery health and cosmetic grade vary by unit and are confirmed before payment.",
+    "description": "UK used iPhone 13 in Blue and Pink. Available in 128GB and 256GB. Colour, battery health and cosmetic grade vary by unit and are confirmed before payment.",
     "specs": [
       { "label": "Display", "value": "6.1-inch Super Retina XDR" },
       { "label": "Chip", "value": "Apple A15 Bionic" },
       { "label": "Camera", "value": "Dual 12MP rear, 12MP front" },
       { "label": "Battery", "value": "3240mAh" },
-      { "label": "Condition detail", "value": "Fairly used; exact unit and battery health confirmed on WhatsApp" }
+      { "label": "Condition detail", "value": "UK used; exact unit and battery health confirmed on WhatsApp" }
     ],
     "images": ["assets/products/iphone-13-blue-pink.jpg", "assets/products/iphone-13-colours.jpg"],
     "warranty": "",
@@ -64,13 +64,13 @@
       { "storage": "256GB", "price": 588000, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used iPhone 13 Pro with the 120Hz ProMotion display and triple camera. Photos show 256GB Sierra Blue and Silver units; 128GB is also available. Confirm the exact colour and battery health on WhatsApp.",
+    "description": "UK used iPhone 13 Pro with the 120Hz ProMotion display and triple camera. Photos show 256GB Sierra Blue and Silver units; 128GB is also available. Confirm the exact colour and battery health on WhatsApp.",
     "specs": [
       { "label": "Display", "value": "6.1-inch Super Retina XDR, ProMotion 120Hz" },
       { "label": "Chip", "value": "Apple A15 Bionic" },
       { "label": "Camera", "value": "Triple 12MP rear with LiDAR, 12MP front" },
       { "label": "Battery", "value": "3095mAh" },
-      { "label": "Condition detail", "value": "Fairly used; exact unit and battery health confirmed on WhatsApp" }
+      { "label": "Condition detail", "value": "UK used; exact unit and battery health confirmed on WhatsApp" }
     ],
     "images": ["assets/products/iphone-13-pro-colours.jpg", "assets/products/iphone-13-pro-sierra-blue.jpg"],
     "warranty": "",
@@ -91,13 +91,13 @@
       { "storage": "256GB", "price": 323400, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used iPhone 11 available in 64GB, 128GB and 256GB. Stock includes several colours. Battery health and cosmetic condition vary by unit, so confirm the exact phone on WhatsApp before paying.",
+    "description": "UK used iPhone 11 available in 64GB, 128GB and 256GB. Stock includes several colours. Battery health and cosmetic condition vary by unit, so confirm the exact phone on WhatsApp before paying.",
     "specs": [
       { "label": "Display", "value": "6.1-inch Liquid Retina HD" },
       { "label": "Chip", "value": "Apple A13 Bionic" },
       { "label": "Camera", "value": "Dual 12MP rear, 12MP front" },
       { "label": "Battery", "value": "3110mAh" },
-      { "label": "Condition detail", "value": "Fairly used; colours and battery health vary by unit" }
+      { "label": "Condition detail", "value": "UK used; colours and battery health vary by unit" }
     ],
     "images": ["assets/products/iphone-11-stock.jpg", "assets/products/iphone-xr-stock.jpg"],
     "warranty": "",
@@ -118,13 +118,13 @@
       { "storage": "256GB", "price": 274400, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used iPhone XR available in 64GB, 128GB and 256GB. Photos show the current colour mix, including blue, coral and black. Battery health and cosmetic grade are confirmed per unit.",
+    "description": "UK used iPhone XR available in 64GB, 128GB and 256GB. Photos show the current colour mix, including blue, coral and black. Battery health and cosmetic grade are confirmed per unit.",
     "specs": [
       { "label": "Display", "value": "6.1-inch Liquid Retina HD" },
       { "label": "Chip", "value": "Apple A12 Bionic" },
       { "label": "Camera", "value": "12MP rear, 7MP front" },
       { "label": "Battery", "value": "2942mAh" },
-      { "label": "Condition detail", "value": "Fairly used; colours and battery health vary by unit" }
+      { "label": "Condition detail", "value": "UK used; colours and battery health vary by unit" }
     ],
     "images": ["assets/products/iphone-xr-stock.jpg", "assets/products/iphone-11-stock.jpg"],
     "warranty": "",
@@ -144,13 +144,13 @@
       { "storage": "256GB", "price": 392000, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used iPhone 11 Pro in Space Grey, with a 256GB unit shown. Available in 64GB and 256GB; Apple did not make a 128GB iPhone 11 Pro. Confirm the exact unit and battery health on WhatsApp.",
+    "description": "UK used iPhone 11 Pro in Space Grey, with a 256GB unit shown. Available in 64GB and 256GB; Apple did not make a 128GB iPhone 11 Pro. Confirm the exact unit and battery health on WhatsApp.",
     "specs": [
       { "label": "Display", "value": "5.8-inch Super Retina XDR" },
       { "label": "Chip", "value": "Apple A13 Bionic" },
       { "label": "Camera", "value": "Triple 12MP rear, 12MP front" },
       { "label": "Battery", "value": "3046mAh" },
-      { "label": "Condition detail", "value": "Fairly used; exact unit and battery health confirmed on WhatsApp" }
+      { "label": "Condition detail", "value": "UK used; exact unit and battery health confirmed on WhatsApp" }
     ],
     "images": ["assets/products/iphone-11-pro.jpg", "assets/products/iphone-13-pro-sierra-blue.jpg"],
     "warranty": "",
@@ -170,14 +170,14 @@
       { "storage": "256GB", "price": 200900, "availability": "in_stock" }
     ],
     "availability": "in_stock",
-    "description": "Fairly used Samsung Galaxy A52 5G in black. Available in 128GB and 256GB, with microSD expansion. Dual SIM and 5G. Confirm the exact unit, battery health and included accessories on WhatsApp.",
+    "description": "UK used Samsung Galaxy A52 5G in black. Available in 128GB and 256GB, with microSD expansion. Dual SIM and 5G. Confirm the exact unit, battery health and included accessories on WhatsApp.",
     "specs": [
       { "label": "Display", "value": "6.5-inch Super AMOLED, 120Hz" },
       { "label": "Chip", "value": "Qualcomm Snapdragon 750G" },
       { "label": "Camera", "value": "Quad 64MP rear, 32MP front" },
       { "label": "Battery", "value": "4500mAh" },
       { "label": "Other", "value": "Dual SIM, 5G, microSD, IP67" },
-      { "label": "Condition detail", "value": "Fairly used; exact unit and battery health confirmed on WhatsApp" }
+      { "label": "Condition detail", "value": "UK used; exact unit and battery health confirmed on WhatsApp" }
     ],
     "images": ["assets/products/samsung-galaxy-a52-5g.jpg"],
     "warranty": "",

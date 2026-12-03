@@ -8,8 +8,8 @@ server are required.
 
 ## What is included
 
-- **Shop** with six categories: brand-new smartphones, fairly used smartphones, brand-new
-  laptops, fairly used laptops, phone accessories and laptop accessories.
+- **Shop** with six categories: brand-new smartphones, UK used smartphones, brand-new
+  laptops, UK used laptops, phone accessories and laptop accessories.
 - **Every listing** carries its condition, brand and model, specifications, price in Nigerian
   Naira (₦) and availability.
 - **Storage variants** for 64GB, 128GB and 256GB where the model supports them, each with its

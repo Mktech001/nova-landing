@@ -19,8 +19,8 @@
     },
     {
       id: 'used-smartphones',
-      label: 'Fairly used smartphones',
-      short: 'Fairly used phones',
+      label: 'UK used smartphones',
+      short: 'UK used phones',
       group: 'phones',
       description: 'Pre-owned phones, described per listing so you know what you are buying.'
     },
@@ -33,8 +33,8 @@
     },
     {
       id: 'used-laptops',
-      label: 'Fairly used laptops',
-      short: 'Fairly used laptops',
+      label: 'UK used laptops',
+      short: 'UK used laptops',
       group: 'laptops',
       description: 'Pre-owned laptops with condition and specifications shown per listing.'
     },
@@ -71,7 +71,7 @@
 
   MK.conditionLabel = function (condition) {
     if (condition === 'new') return 'Brand new';
-    if (condition === 'fairly_used') return 'Fairly used';
+    if (condition === 'fairly_used') return 'UK used';
     return 'Condition not stated';
   };
 

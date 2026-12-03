@@ -15,12 +15,12 @@ assert.strictEqual(MK.formatNaira('abc'), 'Price on request');
 
 // Labels
 assert.strictEqual(MK.conditionLabel('new'), 'Brand new');
-assert.strictEqual(MK.conditionLabel('fairly_used'), 'Fairly used');
+assert.strictEqual(MK.conditionLabel('fairly_used'), 'UK used');
 assert.strictEqual(MK.availabilityLabel('in_stock'), 'In stock');
 assert.strictEqual(MK.availabilityLabel('out_of_stock'), 'Out of stock');
 
 // Slugs and IDs
-assert.strictEqual(MK.slugify('iPhone 13 (Fairly Used!)'), 'iphone-13-fairly-used');
+assert.strictEqual(MK.slugify('iPhone 13 (UK Used!)'), 'iphone-13-uk-used');
 assert.strictEqual(MK.uniqueId('Apple iPhone 13', []), 'apple-iphone-13');
 assert.strictEqual(MK.uniqueId('Apple iPhone 13', ['apple-iphone-13']), 'apple-iphone-13-2');
 
