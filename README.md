@@ -4,7 +4,12 @@ The MK Tech website: a phone and laptop shop plus a digital services practice, b
 fast static site with plain HTML, CSS and JavaScript. No build step, no framework and no
 server are required.
 
-**Live site:** https://mktech001.github.io/nova-landing/
+**Live site:** https://mktechstore.pages.dev
+
+The GitHub Pages mirror at https://mktech001.github.io/nova-landing/ still exists, but some
+networks (including the one this shop is managed from) block the whole GitHub Pages IP range
+`185.199.108–111.153`. Use the `pages.dev` address everywhere: it is what the flyer QR and
+the printed URL point at.
 
 ## What is included
 
@@ -159,14 +164,30 @@ showing a broken link, and the contact page explains that details are not publis
 
 ## Deploy
 
-The site is deployed from the `main` branch with GitHub Pages, using the repository root.
-Every push to `main` publishes automatically. No build step is needed.
+### Primary: Cloudflare Pages
+
+The site is published to Cloudflare Pages as a clean static bundle.
+
+```powershell
+npm.cmd run deploy:pages
+```
+
+That builds `dist/` with `tools/build-pages.mjs` (public files only, canonical/Open Graph/
+JSON-LD/sitemap rewritten to the live host, `_headers` emitted) and uploads it with wrangler.
+Full runbook, including what went wrong on the first attempt: `design/deploy/CLOUDFLARE-PAGES.md`.
+
+### Mirror: GitHub Pages
+
+The site is also deployed from the `main` branch with GitHub Pages, using the repository root.
+Every push to `main` publishes automatically. No build step is needed. This mirror stays in
+place, but it is unreachable on blocked networks and it is not the URL the flyer uses.
 
 If the repository or site URL changes, also update:
 
 - `siteUrl` in `assets/js/config.js`
 - the live-site link in this README
 - `sitemap.xml` and `robots.txt`
+- `--base-url` in the `build:pages` script in `package.json`
 
 ## Structure
 

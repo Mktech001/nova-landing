@@ -25,7 +25,7 @@ the repo reports `has_pages: true` with a successful deployment for `2e1e7f5`.
 
 **https://mktechstore.pages.dev**
 
-Cloudflare project: `mktechstore` (account `8d34af3eb14631120787ec73175cfde7`).
+Cloudflare project: `mktechstore` (account id from `wrangler whoami`).
 
 ## What the build does
 

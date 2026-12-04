@@ -22,7 +22,7 @@ window.MK_CONFIG = {
   facebook: '',
 
   // Canonical public URL of this site.
-  siteUrl: 'https://mktech001.github.io/nova-landing/',
+  siteUrl: 'https://mktechstore.pages.dev/',
 
   currency: 'NGN'
 };
