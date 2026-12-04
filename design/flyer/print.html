@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MK Tech — A5 flyer</title>
+<style>
+  @page { size: 154mm 216mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #333; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .page {
+    position: relative;
+    width: 154mm;
+    height: 216mm;
+    overflow: hidden;
+    background:
+      radial-gradient(80mm 80mm at 88% 18%, rgba(34, 211, 238, 0.20), transparent 70%),
+      radial-gradient(90mm 90mm at 8% 92%, rgba(37, 99, 235, 0.24), transparent 70%),
+      linear-gradient(158deg, #0a1224 0%, #070d19 58%, #0a1020 100%);
+    color: #fff;
+    padding: 11mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Fine grid + frame, kept subtle so it never competes with the offer. */
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 11mm 11mm;
+    -webkit-mask-image: radial-gradient(120mm 150mm at 70% 20%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(120mm 150mm at 70% 20%, #000 20%, transparent 78%);
+    pointer-events: none;
+  }
+
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 5mm;
+    border: 0.25mm solid rgba(148, 197, 255, 0.16);
+    border-radius: 3mm;
+    pointer-events: none;
+  }
+
+  .content { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+
+  .brand { display: flex; align-items: center; gap: 2.6mm; }
+
+  .logo-chip {
+    width: 23mm;
+    height: 11.7mm;
+    background: #fff;
+    border-radius: 2mm;
+    padding: 1.1mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2mm 5mm rgba(0, 0, 0, 0.45);
+  }
+
+  .logo-chip img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .wordmark { font-size: 8.4mm; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+  .wordmark span { color: #38bdf8; }
+
+  .top-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6mm;
+    font-size: 2.35mm;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #9fb4d0;
+    text-transform: uppercase;
+  }
+
+  .top-tag::before {
+    content: "";
+    width: 1.5mm;
+    height: 1.5mm;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 0 1mm rgba(34, 211, 238, 0.16);
+  }
+
+  /* Hero */
+  .hero { margin-top: 7mm; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 2mm;
+    font-size: 2.5mm;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #67e8f9;
+  }
+
+  .eyebrow::after {
+    content: "";
+    width: 18mm;
+    height: 0.25mm;
+    background: linear-gradient(90deg, rgba(103, 232, 249, 0.7), transparent);
+  }
+
+  h1 {
+    margin-top: 3mm;
+    font-size: 11.6mm;
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    max-width: 120mm;
+  }
+
+  h1 em { font-style: normal; color: #67e8f9; }
+
+  .lede {
+    margin-top: 3.2mm;
+    max-width: 104mm;
+    font-size: 3.35mm;
+    line-height: 1.42;
+    color: #b8c6da;
+  }
+
+  /* Middle: proof + phone */
+  .middle {
+    margin-top: 5mm;
+    display: flex;
+    align-items: stretch;
+    gap: 4mm;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .benefits { width: 76mm; height: 100%; display: flex; flex-direction: column; gap: 4.2mm; }
+
+  .benefit { display: flex; gap: 2.6mm; align-items: flex-start; }
+
+  .b-icon {
+    flex: none;
+    width: 7.4mm;
+    height: 7.4mm;
+    border-radius: 2.2mm;
+    background: rgba(37, 99, 235, 0.16);
+    border: 0.25mm solid rgba(96, 165, 250, 0.34);
+    display: grid;
+    place-items: center;
+    color: #7dd3fc;
+  }
+
+  .b-icon svg { width: 4.1mm; height: 4.1mm; }
+
+  .benefit h3 { font-size: 3.2mm; font-weight: 700; letter-spacing: -0.01em; color: #f1f6ff; }
+  .benefit p { margin-top: 0.7mm; font-size: 2.7mm; line-height: 1.38; color: #93a5bf; }
+
+  .price-chip {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1.8mm;
+    background: linear-gradient(120deg, #2563eb, #0891b2);
+    border-radius: 2.4mm;
+    padding: 2.3mm 3.4mm;
+    box-shadow: 0 3mm 8mm rgba(8, 145, 178, 0.32);
+  }
+
+  .price-chip small { font-size: 2.5mm; font-weight: 600; color: #dbeafe; letter-spacing: 0.02em; }
+  .price-chip strong { font-size: 4.6mm; font-weight: 800; letter-spacing: -0.03em; }
+
+  /* Phone mockup */
+  .phone-stage {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .halo {
+    position: absolute;
+    width: 66mm;
+    height: 66mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.26), rgba(37, 99, 235, 0.12) 55%, transparent 72%);
+    filter: blur(2mm);
+  }
+
+  .ring {
+    position: absolute;
+    width: 61mm;
+    height: 61mm;
+    border-radius: 50%;
+    border: 0.3mm dashed rgba(103, 232, 249, 0.28);
+  }
+
+  .phone {
+    position: relative;
+    width: 42.5mm;
+    height: 89mm;
+    border-radius: 7.2mm;
+    background: #0d1424;
+    border: 0.7mm solid #2a3a55;
+    box-shadow:
+      0 7mm 18mm rgba(0, 0, 0, 0.55),
+      inset 0 0 0 0.5mm #05080f;
+    padding: 1.6mm;
+  }
+
+  .phone::before {
+    content: "";
+    position: absolute;
+    left: -1.6mm;
+    top: 19mm;
+    width: 0.9mm;
+    height: 9mm;
+    border-radius: 0.5mm;
+    background: #33435e;
+  }
+
+  .phone::after {
+    content: "";
+    position: absolute;
+    right: -1.6mm;
+    top: 24mm;
+    width: 0.9mm;
+    height: 13mm;
+    border-radius: 0.5mm;
+    background: #33435e;
+  }
+
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 5.7mm;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 3mm rgba(2, 6, 23, 0.22);
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, transparent 24%);
+    pointer-events: none;
+  }
+
+  .island {
+    position: absolute;
+    top: 2.6mm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9.6mm;
+    height: 2.4mm;
+    border-radius: 2mm;
+    background: #05080f;
+    z-index: 3;
+  }
+
+  .float-tag {
+    position: absolute;
+    left: 50%;
+    bottom: 3.4mm;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4mm;
+    background: #f8fbff;
+    color: #0b1220;
+    font-size: 2.45mm;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 1.6mm 2.6mm;
+    border-radius: 2mm;
+    box-shadow: 0 2.5mm 6mm rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+  }
+
+  .float-tag b { color: #0e7490; font-weight: 800; }
+
+  /* CTA */
+  .cta {
+    margin-top: 4mm;
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    background: #ffffff;
+    color: #0b1220;
+    border-radius: 3.4mm;
+    padding: 3mm 3.6mm;
+    box-shadow: 0 5mm 14mm rgba(0, 0, 0, 0.4);
+  }
+
+  .qr {
+    flex: none;
+    width: 25mm;
+    height: 25mm;
+    padding: 1mm;
+    background: #fff;
+    border: 0.35mm solid #dbe6f5;
+    border-radius: 2mm;
+  }
+
+  .qr img { width: 100%; height: 100%; display: block; }
+
+  .cta-copy { flex: 1; min-width: 0; }
+
+  .cta-kicker {
+    display: block;
+    font-size: 2.35mm;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #0e7490;
+  }
+
+  .url {
+    margin-top: 0.9mm;
+    font-size: 5.2mm;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: #0b1220;
+    white-space: nowrap;
+  }
+
+  .cta-wa {
+    margin-top: 1.7mm;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5mm;
+    font-size: 3mm;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .cta-wa svg { width: 3.4mm; height: 3.4mm; color: #16a34a; }
+
+  .cta-side {
+    flex: none;
+    border-left: 0.3mm solid #dbe6f5;
+    padding-left: 3.4mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2mm;
+    align-items: flex-start;
+  }
+
+  .cta-side b { font-size: 2.9mm; font-weight: 800; letter-spacing: -0.01em; }
+  .cta-side span { font-size: 2.4mm; color: #64748b; line-height: 1.25; }
+
+  /* Footer */
+  .foot {
+    margin-top: 2.6mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    font-size: 2.3mm;
+    color: #8fa2bc;
+  }
+
+  .foot b { color: #cbd8ea; font-weight: 700; }
+  .foot .fine { font-size: 2mm; color: #6f819b; }
+
+  .muted-dot { color: #33506f; padding: 0 1mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="content">
+    <header class="top">
+      <div class="brand">
+        <span class="logo-chip"><img src="../../assets/brand/mk-tech-mark-2x.png" alt="MK Tech" /></span>
+        <span class="wordmark">MK <span>Tech</span></span>
+      </div>
+      <span class="top-tag">Online store</span>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">UK used phones &amp; laptops</span>
+      <h1>The phone shop<br /><em>in your pocket.</em></h1>
+      <p class="lede">Clear condition notes, Naira prices and nationwide delivery — all on one website.</p>
+    </section>
+
+    <section class="middle">
+      <div class="benefits">
+        <div class="benefit">
+          <span class="b-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <div>
+            <h3>Know what you're buying</h3>
+            <p>Condition, storage and specs are stated on every listing.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span class="b-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01"/></svg>
+          </span>
+          <div>
+            <h3>Order on WhatsApp</h3>
+            <p>Message with the model and storage already filled in.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span class="b-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+          </span>
+          <div>
+            <h3>Delivered nationwide</h3>
+            <p>Delivery across Nigeria, arranged on WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span class="b-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          </span>
+          <div>
+            <h3>Open 24 hours</h3>
+            <p>Browse and message any time, every day.</p>
+          </div>
+        </div>
+
+        <span class="price-chip"><small>Phones from</small> <strong>₦156,800</strong></span>
+      </div>
+
+      <div class="phone-stage">
+        <span class="halo" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <div class="phone">
+          <div class="screen"><img src="shot-home-3x.png" alt="MK Tech website on a phone" /></div>
+          <span class="island" aria-hidden="true"></span>
+        </div>
+        <span class="float-tag"><b>UK used</b> · clearly described</span>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="qr"><img src="qr-site.svg" alt="QR code for the MK Tech website" /></div>
+      <div class="cta-copy">
+        <span class="cta-kicker">Scan to shop</span>
+        <div class="url">mktechstore.pages.dev</div>
+        <span class="cta-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.8c-.2.2-.3.4-.1.7.2.4.9 1.5 1.9 2.4 1.3 1.1 2.1 1.3 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          WhatsApp 0707 182 7804
+        </span>
+      </div>
+      <div class="cta-side">
+        <b>Shop anytime</b>
+        <span>Open 24 hours<br />every day</span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span><b>Nationwide delivery</b> across Nigeria</span>
+      <span class="muted-dot">·</span>
+      <span>musabmuhammadkabir@gmail.com</span>
+      <span class="muted-dot">·</span>
+      <span class="fine">Prices and stock as shown on each listing.</span>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

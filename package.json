@@ -5,6 +5,13 @@
   "description": "MK Tech devices and digital services website",
   "scripts": {
     "start": "node serve.js",
-    "test": "node tests/utils.test.js && node tests/site.test.js"
+    "test": "node tests/utils.test.js && node tests/site.test.js",
+    "build:pages": "node tools/build-pages.mjs --base-url https://mktechstore.pages.dev",
+    "deploy:pages": "npm run build:pages && wrangler pages deploy dist --project-name mktechstore --branch main",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }

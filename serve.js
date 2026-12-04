@@ -5,7 +5,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = __dirname;
+const root = process.env.ROOT ? path.resolve(process.env.ROOT) : __dirname;
 const port = Number(process.env.PORT) || 8000;
 const host = process.env.HOST || '127.0.0.1';
 
